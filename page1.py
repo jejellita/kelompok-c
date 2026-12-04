@@ -17,8 +17,9 @@ st.set_page_config(
 
 st.title("🔐 Selamat Datang")
 st.caption("Halaman Selamat Datang")
+st.write("intan apriyani")
 
-st.image("WELCOME_BIGDATA.png", use_container_width=True)
+#st.image("WELCOME_BIGDATA.png", use_container_width=True)
 
 st.markdown("---")
 
