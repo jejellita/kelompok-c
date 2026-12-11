@@ -10,4 +10,4 @@ Analisis Dataset Superstore
 4. [Lauren](https://github.com/laurenziacinthiadamanik)
 
 ## Link Aplikasi Streamlit
-Aplikasi tugas kelompok ini dapat diakses 
+Aplikasi tugas kelompok ini dapat diakses [disini](https://kelompok-c.streamlit.app/)
