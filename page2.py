@@ -16,15 +16,15 @@ import pandas as pd
 
 st.set_page_config(
     layout="wide",
-    page_title="Dashboard Data Ekonomi Indonesia"
+    page_title="Superstore Dataset"
 )
 
-FILE_PATH = "bigdata_kelompok.csv"
+FILE_PATH = "Sample - Superstore.csv"
 
 @st.cache_data
 def load_data():
-    return pd.read_csv(FILE_PATH)
-
+    return pd.read_csv(FILE_PATH, encoding='latin1')
+    
 df = load_data()
 
 st.write(df)
