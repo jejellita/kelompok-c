@@ -77,17 +77,98 @@ h1, h2, h3 {
     border-radius: 8px;
 }
 
+/* Background sidebar */
+[data-testid="stSidebar"] {
+    background-color: #EFF6FF;
+}
+
+/* Tulisan sidebar */
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3 {
+    color: #1E3A8A !important;
+}
+
+/* Judul Filter Data */
+[data-testid="stSidebar"] h3 {
+    font-weight: bold;
+}
+
+/* Kotak pilihan multiselect */
+[data-testid="stSidebar"] [data-baseweb="select"] > div {
+    background-color: #FFFFFF;
+    border: 1px solid #93C5FD;
+    border-radius: 8px;
+}
+
+/* SIDEBAR BACKGROUND */
+[data-testid="stSidebar"],
+[data-testid="stSidebar"] > div:first-child {
+    background-color: #DBEAFE !important;
+}
+
+/* SIDEBAR CONTENT */
+[data-testid="stSidebarContent"] {
+    background-color: #DBEAFE !important;
+}
+
+/* TEXT SIDEBAR */
+[data-testid="stSidebar"] * {
+    color: #1E3A8A;
+}
+
+/* MULTISELECT BOX */
+[data-testid="stSidebar"] [data-baseweb="select"] > div {
+    background-color: #FFFFFF !important;
+    border: 1px solid #93C5FD !important;
+    border-radius: 8px;
+}
+
+/* SELECTED ITEM */
+[data-testid="stSidebar"] [data-baseweb="tag"] {
+    background-color: #BFDBFE !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
-# Fungsi untuk menampilkan tabel
+#tabel
+
 def show_table(data):
-    st.dataframe(
-        data,
-        use_container_width=True,
-        hide_index=True,
+    styled_data = (
+        data.style
+        .set_properties(**{
+            'background-color': '#FFFFFF',
+            'color': '#1E293B',
+            'text-align': 'center',
+            'border': '1px solid #BFDBFE'
+        })
+        .set_table_styles([
+            {
+                'selector': 'th',
+                'props': [
+                    ('background-color', '#BFDBFE'),
+                    ('color', '#1E3A8A'),
+                    ('font-weight', 'bold'),
+                    ('text-align', 'center'),
+                    ('padding', '12px')
+                ]
+            },
+            {
+                'selector': 'td',
+                'props': [
+                    ('background-color', '#EFF6FF'),
+                    ('color', '#1E293B'),
+                    ('padding', '10px')
+                ]
+            }
+        ])
     )
+
+    st.table(styled_data)
     
+
 st.set_page_config(
     layout="wide",
     page_title="Superstore Dataset"
@@ -102,18 +183,39 @@ def load_data():
 df = load_data()
 
 st.subheader("10 Data Teratas")
-st.write(df.head(10))
+show_table(df.head(10))
 
 st.subheader("10 Data Terbawah")
-st.write(df.tail(10))
+show_table(df.tail(10))
 
 st.subheader("Pengecekan Data Kosong")
-st.write(df.isnull().sum())
+
+missing_data = df.isnull().sum().reset_index()
+missing_data.columns = ["Nama Kolom", "Jumlah Data Kosong"]
+
+show_table(missing_data)
 
 st.subheader("Pengecekan Data Duplikat")
-st.write("Jumlah data duplikat:", df.duplicated().sum())
 
-st.success("Dataset tidak memiliki missing values dan data duplikat.")
+duplicate_data = pd.DataFrame({
+    "Keterangan": ["Jumlah Data Duplikat"],
+    "Jumlah": [df.duplicated().sum()]
+})
+
+show_table(duplicate_data)
+
+st.markdown("""
+<div style="
+    background-color: #DBEAFE;
+    color: #1E3A8A;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #93C5FD;
+    font-weight: bold;
+">
+    Dataset tidak memiliki missing values dan data duplikat.
+</div>
+""", unsafe_allow_html=True)
 
 #Filter kategori dan wilayah
 st.sidebar.subheader("Filter Data")
@@ -133,9 +235,18 @@ df_filter = df[
     (df["Region"].isin(wilayah))
     ]
 
-st.subheader("Data Filter")
-st.write(df_filter)
+st.write("Jumlah data hasil filter:", len(df_filter))
 
+st.subheader("Data Filter")
+
+if not df_filter.empty:
+    show_table(df_filter.head(100))
+    st.caption("Menampilkan maksimal 100 data pertama dari hasil filter.")
+else:
+    st.info("Tidak ada data yang sesuai dengan filter.")
+    
+
+    
 #Fitur download dataset
 st.subheader("Download Dataset")
 
