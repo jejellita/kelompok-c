@@ -27,10 +27,10 @@ def load_data():
     
 df = load_data()
 
-st.write("10 Data Teratas")
+st.subheader("10 Data Teratas")
 st.write(df.head(10))
 
-st.write("10 Data Terbawah")
+st.subheader("10 Data Terbawah")
 st.write(df.tail(10))
 
 st.subheader("Pengecekan Data Kosong")
@@ -59,7 +59,7 @@ df_filter = df[
     (df["Region"].isin(wilayah))
     ]
 
-st.subheader("Data setelah filter")
+st.subheader("Data Filter")
 st.write(df_filter)
 
 #Fitur download dataset
