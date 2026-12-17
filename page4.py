@@ -9,9 +9,9 @@
 Page 4: Profile
 """
 
-
 import streamlit as st
 import pandas as pd
+import textwrap
 
 # ==========================================
 # SALESINSIGHT - PAGE 4
@@ -19,11 +19,16 @@ import pandas as pd
 # OCEAN BLUE LUXURY THEME
 # ==========================================
 
+
+def render_html(html: str):
+    st.markdown(textwrap.dedent(html).strip(), unsafe_allow_html=True)
+
+
 # ==========================================
 # CUSTOM CSS
 # ==========================================
 
-st.markdown("""
+render_html("""
 <style>
 
 /* GLOBAL BACKGROUND */
@@ -285,94 +290,79 @@ st.markdown("""
 }
 
 </style>
-""", unsafe_allow_html=True)
+""")
 
 
 # ==========================================
 # HERO SECTION
 # ==========================================
 
-st.markdown("""
+render_html("""
 <div class="profile-hero">
-
-    <div class="profile-label">
-        ✦ ABOUT OUR PROJECT
-    </div>
-
-    <h1>About SalesInsight</h1>
-
-    <p>
-        Meet the team behind SalesInsight and discover
-        the technology, dataset, and purpose behind
-        our Business Intelligence application.
-    </p>
-
-    <div class="profile-tag">
-        ✧ BUSINESS INTELLIGENCE PROJECT
-    </div>
-
+<div class="profile-label">✦ ABOUT OUR PROJECT</div>
+<h1>About SalesInsight</h1>
+<p>
+Meet the team behind SalesInsight and discover
+the technology, dataset, and purpose behind
+our Business Intelligence application.
+</p>
+<div class="profile-tag">✧ BUSINESS INTELLIGENCE PROJECT</div>
 </div>
-""", unsafe_allow_html=True)
+""")
 
 
 # ==========================================
 # ABOUT SALESINSIGHT
 # ==========================================
 
-st.markdown(
-    '<div class="section-heading">✦ Discover SalesInsight</div>',
-    unsafe_allow_html=True
-)
+render_html('<div class="section-heading">✦ Discover SalesInsight</div>')
 
-st.markdown("""
+render_html("""
 <div class="section-caption">
-    Understanding the purpose behind our analytics platform.
+Understanding the purpose behind our analytics platform.
 </div>
-""", unsafe_allow_html=True)
+""")
 
 about1, about2 = st.columns(2)
 
 with about1:
-    st.markdown("""
+    render_html("""
     <div class="about-card">
-        <div class="about-icon">💎</div>
-        <div class="about-title">What is SalesInsight?</div>
-        <div class="about-text">
-            SalesInsight is a Business Intelligence application
-            designed to analyze retail sales data through
-            interactive dashboards, data visualization,
-            and key performance indicators (KPIs).
-            The application transforms raw data into
-            meaningful business information.
-        </div>
+    <div class="about-icon">💎</div>
+    <div class="about-title">What is SalesInsight?</div>
+    <div class="about-text">
+    SalesInsight is a Business Intelligence application
+    designed to analyze retail sales data through
+    interactive dashboards, data visualization,
+    and key performance indicators (KPIs).
+    The application transforms raw data into
+    meaningful business information.
     </div>
-    """, unsafe_allow_html=True)
+    </div>
+    """)
 
 with about2:
-    st.markdown("""
+    render_html("""
     <div class="about-card">
-        <div class="about-icon">🎯</div>
-        <div class="about-title">Our Purpose</div>
-        <div class="about-text">
-            This project aims to explore sales performance,
-            understand product categories, identify sales
-            trends, and evaluate business profitability.
-            The insights can help users understand
-            business conditions and support data-driven
-            decision-making.
-        </div>
+    <div class="about-icon">🎯</div>
+    <div class="about-title">Our Purpose</div>
+    <div class="about-text">
+    This project aims to explore sales performance,
+    understand product categories, identify sales
+    trends, and evaluate business profitability.
+    The insights can help users understand
+    business conditions and support data-driven
+    decision-making.
     </div>
-    """, unsafe_allow_html=True)
+    </div>
+    """)
 
 
 # ==========================================
 # PROJECT OBJECTIVES
 # ==========================================
 
-st.markdown(
-    '<div class="section-heading">✦ Project Objectives</div>',
-    unsafe_allow_html=True
-)
+render_html('<div class="section-heading">✦ Project Objectives</div>')
 
 obj1, obj2, obj3 = st.columns(3)
 
@@ -396,26 +386,22 @@ objectives = [
 
 for col, item in zip([obj1, obj2, obj3], objectives):
     with col:
-        st.markdown(f"""
+        render_html(f"""
         <div class="about-card">
-            <div class="about-icon">{item['icon']}</div>
-            <div class="about-title">{item['title']}</div>
-            <div class="about-text">{item['desc']}</div>
+        <div class="about-icon">{item['icon']}</div>
+        <div class="about-title">{item['title']}</div>
+        <div class="about-text">{item['desc']}</div>
         </div>
-        """, unsafe_allow_html=True)
+        """)
 
 
 # ==========================================
 # DATASET INFORMATION
 # ==========================================
 
-st.markdown(
-    '<div class="section-heading">✦ Dataset Information</div>',
-    unsafe_allow_html=True
-)
+render_html('<div class="section-heading">✦ Dataset Information</div>')
 
 try:
-
     @st.cache_data
     def load_dataset():
         return pd.read_csv(
@@ -427,16 +413,8 @@ try:
 
     rows = dataset.shape[0]
     columns = dataset.shape[1]
-
-    if "Category" in dataset.columns:
-        categories = dataset["Category"].nunique()
-    else:
-        categories = 0
-
-    if "Region" in dataset.columns:
-        regions = dataset["Region"].nunique()
-    else:
-        regions = 0
+    categories = dataset["Category"].nunique() if "Category" in dataset.columns else 0
+    regions = dataset["Region"].nunique() if "Region" in dataset.columns else 0
 
     d1, d2, d3, d4 = st.columns(4)
 
@@ -445,25 +423,22 @@ try:
     d3.metric("📦 Product Categories", f"{categories:,}")
     d4.metric("🌍 Sales Regions", f"{regions:,}")
 
-    st.markdown("""
+    render_html("""
     <div class="dataset-panel">
-        <div class="dataset-title">
-            📁 Sample Superstore Dataset
-        </div>
-        <div class="dataset-text">
-            The Sample Superstore dataset contains retail
-            transaction information, including order dates,
-            product categories, customer segments, sales,
-            profit, quantity, and geographical information.
-            <br><br>
-            This dataset is used as the main data source
-            for the SalesInsight application.
-        </div>
+    <div class="dataset-title">📁 Sample Superstore Dataset</div>
+    <div class="dataset-text">
+    The Sample Superstore dataset contains retail
+    transaction information, including order dates,
+    product categories, customer segments, sales,
+    profit, quantity, and geographical information.
+    <br><br>
+    This dataset is used as the main data source
+    for the SalesInsight application.
     </div>
-    """, unsafe_allow_html=True)
+    </div>
+    """)
 
 except FileNotFoundError:
-
     st.warning(
         "Dataset Sample - Superstore.csv tidak ditemukan. "
         "Informasi statistik dataset belum dapat ditampilkan."
@@ -474,166 +449,99 @@ except FileNotFoundError:
 # TECHNOLOGY STACK
 # ==========================================
 
-st.markdown(
-    '<div class="section-heading">✦ Technology & Tools</div>',
-    unsafe_allow_html=True
-)
+render_html('<div class="section-heading">✦ Technology & Tools</div>')
 
-st.markdown("""
+render_html("""
 <div class="section-caption">
-    Technologies used to develop the SalesInsight application.
+Technologies used to develop the SalesInsight application.
 </div>
-""", unsafe_allow_html=True)
+""")
 
 techs = [
-    {
-        "icon": "🐍",
-        "name": "Python",
-        "desc": "Programming Language"
-    },
-    {
-        "icon": "🎈",
-        "name": "Streamlit",
-        "desc": "Web Application"
-    },
-    {
-        "icon": "🐼",
-        "name": "Pandas",
-        "desc": "Data Processing"
-    },
-    {
-        "icon": "📈",
-        "name": "Plotly",
-        "desc": "Data Visualization"
-    },
-    {
-        "icon": "📓",
-        "name": "JupyterLab",
-        "desc": "Development Environment"
-    },
-    {
-        "icon": "🐙",
-        "name": "GitHub",
-        "desc": "Version Control & Collaboration"
-    }
+    {"icon": "🐍", "name": "Python", "desc": "Programming Language"},
+    {"icon": "🎈", "name": "Streamlit", "desc": "Web Application"},
+    {"icon": "🐼", "name": "Pandas", "desc": "Data Processing"},
+    {"icon": "📈", "name": "Plotly", "desc": "Data Visualization"},
+    {"icon": "📓", "name": "JupyterLab", "desc": "Development Environment"},
+    {"icon": "🐙", "name": "GitHub", "desc": "Version Control & Collaboration"}
 ]
 
 tech_cols = st.columns(3)
 
 for i, tech in enumerate(techs):
-
     with tech_cols[i % 3]:
-
-        st.markdown(f"""
+        render_html(f"""
         <div class="tech-card">
-            <div class="tech-icon">{tech['icon']}</div>
-            <div class="tech-name">{tech['name']}</div>
-            <div class="tech-desc">{tech['desc']}</div>
+        <div class="tech-icon">{tech['icon']}</div>
+        <div class="tech-name">{tech['name']}</div>
+        <div class="tech-desc">{tech['desc']}</div>
         </div>
-        """, unsafe_allow_html=True)
+        """)
 
 
 # ==========================================
 # TEAM PROFILE
 # ==========================================
 
-st.markdown(
-    '<div class="section-heading">✦ Meet Our Team</div>',
-    unsafe_allow_html=True
-)
+render_html('<div class="section-heading">✦ Meet Our Team</div>')
 
-st.markdown("""
+render_html("""
 <div class="section-caption">
-    The four members collaborating on the SalesInsight project.
+The four members collaborating on the SalesInsight project.
 </div>
-""", unsafe_allow_html=True)
-
+""")
 
 members = [
-    {
-        "initial": "J",
-        "name": "Jelita",
-        "role": "Team Leader"
-    },
-    {
-        "initial": "I",
-        "name": "Intan",
-        "role": "Team Member"
-    },
-    {
-        "initial": "L",
-        "name": "Lauren",
-        "role": "Team Member"
-    },
-    {
-        "initial": "D",
-        "name": "Dewi",
-        "role": "Team Member"
-    }
+    {"initial": "J", "name": "Jelita", "role": "Team Leader"},
+    {"initial": "I", "name": "Intan", "role": "Team Member"},
+    {"initial": "L", "name": "Lauren", "role": "Team Member"},
+    {"initial": "D", "name": "Dewi", "role": "Team Member"}
 ]
 
 member_cols = st.columns(4)
 
 for col, member in zip(member_cols, members):
-
     with col:
-
-        st.markdown(f"""
+        render_html(f"""
         <div class="member-card">
-
-            <div class="member-avatar">
-                {member['initial']}
-            </div>
-
-            <div class="member-name">
-                {member['name']}
-            </div>
-
-            <div class="member-role">
-                {member['role']}
-            </div>
-
+        <div class="member-avatar">{member['initial']}</div>
+        <div class="member-name">{member['name']}</div>
+        <div class="member-role">{member['role']}</div>
         </div>
-        """, unsafe_allow_html=True)
+        """)
 
 
 # ==========================================
 # PROJECT STATEMENT
 # ==========================================
 
-st.markdown(
-    '<div class="section-heading">✦ Our Project</div>',
-    unsafe_allow_html=True
-)
+render_html('<div class="section-heading">✦ Our Project</div>')
 
-st.markdown("""
+render_html("""
 <div class="objective-box">
-
-    <h3>Turning Data Into Insights ✨</h3>
-
-    <p>
-        SalesInsight is developed as part of a Big Data
-        Practicum project. Through data processing,
-        visualization, and business analytics, this project
-        demonstrates how retail transaction data can be
-        transformed into valuable information.
-        <br><br>
-        Our goal is to create an informative and interactive
-        application that makes sales data easier to understand.
-    </p>
-
+<h3>Turning Data Into Insights ✨</h3>
+<p>
+SalesInsight is developed as part of a Big Data
+Practicum project. Through data processing,
+visualization, and business analytics, this project
+demonstrates how retail transaction data can be
+transformed into valuable information.
+<br><br>
+Our goal is to create an informative and interactive
+application that makes sales data easier to understand.
+</p>
 </div>
-""", unsafe_allow_html=True)
+""")
 
 
 # ==========================================
 # FOOTER
 # ==========================================
 
-st.markdown("""
+render_html("""
 <div class="profile-footer">
-    ✦ SalesInsight | Business Intelligence Platform
-    <br><br>
-    Developed with Python, Streamlit & Data Analytics
+✦ SalesInsight | Business Intelligence Platform
+<br><br>
+Developed with Python, Streamlit & Data Analytics
 </div>
-""", unsafe_allow_html=True)
+""")
