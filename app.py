@@ -12,19 +12,37 @@ Template source code tugas kelompok ELA6105
 import streamlit as st
 
 st.set_page_config (
-    page_title="Kelompok 007",
-    page_icon="X",
-    layout="wide"
+    page_title="SalesInsight | Business Intelligence",
+    page_icon="💎",
+    layout="wide",
+    initial_sidebar_state="expanded"
 )
 
-st.title("Proyek Kelompok 007")
-st.caption("Aplikasi streamlit kelompok 007")
+st.title("💎 SalesInsight")
+st.subheader("Business Intelligence Dashboard")
+
+st.markdown("""
+Welcome to SalesInsight!
+
+An interactive dashboard designed to help users
+explore, analyze, and visualize sales data.
+""")
+
+st.divider()
+
+st.subheader("About SalesInsight")
+st.write("""
+SalesInsight is a Streamlit-based application
+that provides interactive features for exploring
+sales datasets and presenting data insights
+through informative visualizations.
+""")
 
 pages = [
-    st.Page("page1.py", title="Home", icon="📋"),
-    st.Page("page2.py", title="Data", icon='🛢️'),
-    st.Page("page3.py", title="Visualisasi", icon='📊'),
-    st.Page("page4.py", title="Profil", icon="👤")
+    st.Page("page1.py", title="Home", icon="🏠"),
+    st.Page("page2.py", title="Data", icon="📁"),
+    st.Page("page3.py", title="Visualization", icon="📊"),
+    st.Page("page4.py", title="Profile", icon="👤")
 ]
 
 pg = st.navigation (

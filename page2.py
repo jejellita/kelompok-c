@@ -14,6 +14,80 @@ import numpy as np
 import matplotlib.pyplot as plt
 import pandas as pd
 
+# Blue Theme Styling
+st.markdown("""
+<style>
+
+/* Background utama */
+.stApp {
+    background-color: #F4F8FF;
+    color: #1E3A5F;
+}
+
+/* Header */
+[data-testid="stHeader"] {
+    background-color: #F4F8FF;
+}
+
+/* Sidebar */
+[data-testid="stSidebar"] {
+    background-color: #E3EEFF;
+}
+
+/* Judul dan subjudul */
+h1, h2, h3 {
+    color: #174A85 !important;
+}
+
+/* Teks */
+.stMarkdown, p, label {
+    color: #263F5B;
+}
+
+/* Tombol */
+.stButton > button,
+.stDownloadButton > button {
+    background-color: #2563EB;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 18px;
+    font-weight: 600;
+}
+
+/* Efek saat tombol diarahkan */
+.stButton > button:hover,
+.stDownloadButton > button:hover {
+    background-color: #174A85;
+    color: white;
+    border: none;
+}
+
+/* Kotak metric */
+[data-testid="stMetric"] {
+    background-color: #E5EFFF;
+    border: 1px solid #C5D9F5;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+/* Tabel dataset */
+[data-testid="stDataFrame"] {
+    border: 1px solid #C5D9F5;
+    border-radius: 8px;
+}
+
+</style>
+""", unsafe_allow_html=True)
+
+# Fungsi untuk menampilkan tabel
+def show_table(data):
+    st.dataframe(
+        data,
+        use_container_width=True,
+        hide_index=True,
+    )
+    
 st.set_page_config(
     layout="wide",
     page_title="Superstore Dataset"
