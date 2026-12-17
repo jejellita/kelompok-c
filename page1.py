@@ -10,104 +10,82 @@
 """
 
 
-import os
 import streamlit as st
 import pandas as pd
 import plotly.express as px
 
-# ==================================================
-# SALESINSIGHT - PREMIUM OCEAN BLUE DASHBOARD
-# ==================================================
-
-# ================= CUSTOM CSS ====================
+# ==========================================
+# SALESINSIGHT | OCEAN BLUE LUXURY DASHBOARD
+# ==========================================
 
 st.markdown("""
 <style>
 
-/* GLOBAL BACKGROUND */
+/* ===== GLOBAL ===== */
+
 .stApp {
     background:
-        radial-gradient(ellipse at 80% 0%,
-        rgba(115,180,255,0.17), transparent 35%),
-        linear-gradient(135deg, #F4F8FF, #EAF3FF 55%, #F8FBFF);
-    color: #19365D;
+        radial-gradient(circle at 90% 5%,
+        rgba(107, 177, 255, 0.17), transparent 27%),
+        linear-gradient(135deg, #F5FAFF 0%, #EDF5FF 50%, #F9FBFF 100%);
+    color: #17345C;
 }
 
 .block-container {
     max-width: 1500px;
-    padding: 1.5rem 2rem 3rem 2rem;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
 }
 
-/* SIDEBAR */
+/* ===== SIDEBAR ===== */
+
 section[data-testid="stSidebar"] {
     background: linear-gradient(
-        165deg,
-        #09254B 0%,
-        #123D70 55%,
-        #0B2B53 100%
+        180deg,
+        #102B50 0%,
+        #174C82 65%,
+        #12345C 100%
     );
-    border-right: 1px solid rgba(255,255,255,0.12);
 }
 
 section[data-testid="stSidebar"] * {
-    color: #F2F8FF;
+    color: #F4F9FF;
 }
 
-section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {
-    color: #D8E9FF;
-}
+/* ===== HERO HEADER ===== */
 
-/* HERO BANNER */
 .hero {
     position: relative;
     overflow: hidden;
-    min-height: 220px;
-    padding: 34px 38px;
-    border-radius: 23px;
-    margin-bottom: 27px;
-
+    padding: 38px 40px;
+    border-radius: 25px;
+    margin-bottom: 30px;
     background:
-        radial-gradient(circle at 82% 18%,
-        rgba(255,255,255,0.45), transparent 17%),
-        radial-gradient(circle at 72% 110%,
-        rgba(87,190,255,0.5), transparent 35%),
-        linear-gradient(
-            112deg,
-            #0B2D5B 0%,
-            #1766AE 50%,
-            #83C6FA 100%
-        );
-
-    border: 1px solid rgba(255,255,255,0.85);
-
+        radial-gradient(circle at 85% 20%,
+        rgba(255,255,255,0.42), transparent 23%),
+        linear-gradient(115deg,
+        #12345F 0%,
+        #1764AE 52%,
+        #72B9F2 100%);
+    border: 1px solid rgba(255,255,255,0.65);
     box-shadow:
-        0 13px 35px rgba(37,105,175,0.20),
-        inset 0 1px 3px rgba(255,255,255,0.55);
-}
-
-.hero::before {
-    content: "✦";
-    position: absolute;
-    top: 16px;
-    right: 36%;
-    color: white;
-    font-size: 23px;
-    text-shadow: 0 0 12px white, 0 0 25px #BFE7FF;
+        0 15px 35px rgba(37, 105, 175, 0.19),
+        inset 0 1px 2px rgba(255,255,255,0.55);
 }
 
 .hero::after {
     content: "✧";
     position: absolute;
     right: 8%;
-    top: 20%;
-    font-size: 105px;
+    top: 8%;
+    font-size: 115px;
     color: rgba(255,255,255,0.30);
-    text-shadow: 0 0 30px white;
+    text-shadow: 0 0 25px white;
 }
 
 .hero-label {
-    color: #CDEAFF;
-    font-size: 11px;
+    color: #D7ECFF;
+    font-size: 12px;
     font-weight: 800;
     letter-spacing: 3px;
     text-transform: uppercase;
@@ -117,236 +95,179 @@ section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {
     color: #FFFFFF !important;
     font-size: 43px !important;
     font-weight: 850 !important;
-    letter-spacing: -1.5px;
-    margin: 12px 0 3px 0 !important;
-    text-shadow: 0 3px 15px rgba(0,0,0,0.15);
-}
-
-.hero h1 span {
-    color: #FFE6A6;
+    margin: 12px 0 8px 0 !important;
+    text-shadow: 0 3px 15px rgba(0,0,0,0.13);
 }
 
 .hero p {
-    color: #E5F4FF !important;
-    font-size: 14px;
-    margin: 5px 0 0 0;
-    line-height: 1.7;
+    color: #EAF5FF !important;
+    font-size: 15px;
+    margin-bottom: 0;
 }
 
 .hero-tag {
     display: inline-block;
-    margin-top: 17px;
-    padding: 8px 17px;
+    margin-top: 18px;
+    padding: 8px 16px;
     border-radius: 30px;
-    background: linear-gradient(135deg, #FFF8E8, #F0D18C);
+    background: linear-gradient(135deg, #FFF9E8, #E8D19B);
     color: #24466C;
-    font-size: 11px;
-    font-weight: 800;
-    box-shadow: 0 4px 15px rgba(255,230,166,0.35);
+    font-weight: 750;
+    font-size: 12px;
+    box-shadow: 0 4px 14px rgba(255,255,255,0.2);
 }
 
-/* SECTION HEADINGS */
+/* ===== SECTION HEADINGS ===== */
+
 .section-heading {
-    color: #173C69;
-    font-size: 21px;
-    font-weight: 850;
-    margin: 29px 0 4px 0;
+    color: #173B67;
+    font-size: 23px;
+    font-weight: 800;
+    margin: 32px 0 17px 0;
 }
 
 .section-subtitle {
-    color: #8298B2;
-    font-size: 12px;
-    margin-bottom: 17px;
+    color: #8197B1;
+    font-size: 13px;
+    margin-top: -12px;
+    margin-bottom: 20px;
 }
 
-/* KPI CARDS */
+/* ===== KPI CARDS ===== */
+
 .kpi-card {
     position: relative;
     overflow: hidden;
-    min-height: 137px;
-    padding: 19px 17px;
-    border-radius: 18px;
     background: rgba(255,255,255,0.88);
     border: 1px solid rgba(255,255,255,0.95);
-
+    border-radius: 20px;
+    padding: 22px 19px;
+    min-height: 155px;
     box-shadow:
-        0 7px 20px rgba(42,91,145,0.09),
+        0 8px 24px rgba(41, 91, 145, 0.09),
         inset 0 1px 2px white;
-
-    transition: all 0.25s ease;
+    transition: all .25s ease;
 }
 
 .kpi-card:hover {
     transform: translateY(-5px);
-    box-shadow:
-        0 14px 27px rgba(42,91,145,0.16),
-        0 0 15px rgba(120,190,255,0.12);
+    box-shadow: 0 14px 30px rgba(41,91,145,0.16);
 }
 
 .kpi-card::after {
     content: "";
     position: absolute;
-    width: 105px;
-    height: 105px;
-    right: -39px;
-    top: -43px;
+    width: 110px;
+    height: 110px;
     border-radius: 50%;
-    background: var(--accent);
-    opacity: 0.13;
+    right: -40px;
+    top: -45px;
+    background: var(--glow);
+    opacity: 0.17;
 }
 
-.kpi-sales {
-    border-bottom: 4px solid #3C91EA;
-    --accent: #3C91EA;
+.kpi-card.sales {
+    border-bottom: 4px solid #3289E8;
+    --glow: #3289E8;
 }
 
-.kpi-profit {
-    border-bottom: 4px solid #A17AE8;
-    --accent: #A17AE8;
+.kpi-card.profit {
+    border-bottom: 4px solid #9972E8;
+    --glow: #9972E8;
 }
 
-.kpi-orders {
-    border-bottom: 4px solid #37BDB5;
-    --accent: #37BDB5;
+.kpi-card.orders {
+    border-bottom: 4px solid #25B8B4;
+    --glow: #25B8B4;
 }
 
-.kpi-quantity {
-    border-bottom: 4px solid #E8A951;
-    --accent: #E8A951;
+.kpi-card.quantity {
+    border-bottom: 4px solid #F0AD63;
+    --glow: #F0AD63;
 }
 
 .kpi-icon {
-    font-size: 23px;
-    margin-bottom: 7px;
+    font-size: 25px;
+    margin-bottom: 10px;
 }
 
 .kpi-label {
-    color: #8295AD;
-    font-size: 10px;
+    color: #8294AB;
+    font-size: 12px;
     font-weight: 800;
     letter-spacing: 1px;
 }
 
 .kpi-value {
-    color: #193B68;
-    font-size: clamp(18px, 1.8vw, 24px);
+    color: #183B66;
+    font-size: clamp(19px, 2vw, 27px);
     font-weight: 850;
-    margin-top: 6px;
+    margin-top: 8px;
     word-break: break-word;
 }
 
 .kpi-note {
-    color: #91A3B9;
-    font-size: 10px;
-    margin-top: 5px;
-}
-
-/* CHART PANELS */
-.chart-panel {
-    background: rgba(255,255,255,0.88);
-    border: 1px solid rgba(255,255,255,0.95);
-    border-radius: 19px;
-    padding: 17px;
-    box-shadow: 0 7px 23px rgba(42,91,145,0.075);
-    margin-bottom: 10px;
-}
-
-.chart-title {
-    color: #193C68;
-    font-size: 15px;
-    font-weight: 800;
-    margin-bottom: 2px;
-}
-
-.chart-subtitle {
-    color: #94A5BA;
+    color: #91A2B7;
     font-size: 11px;
-    margin-bottom: 8px;
+    margin-top: 6px;
 }
 
-/* DATASET METRICS */
-div[data-testid="stMetric"] {
+/* ===== CHART PANELS ===== */
+
+div[data-testid="stPlotlyChart"] {
     background: rgba(255,255,255,0.91);
-    border: 1px solid white;
-    border-radius: 16px;
-    padding: 17px;
-    box-shadow: 0 6px 19px rgba(42,91,145,0.07);
+    border: 1px solid rgba(255,255,255,0.95);
+    border-radius: 20px;
+    padding: 10px;
+    box-shadow: 0 8px 24px rgba(41,91,145,0.07);
 }
 
-div[data-testid="stMetricLabel"] {
-    color: #8296AF;
+/* ===== METRICS ===== */
+
+div[data-testid="stMetric"] {
+    background: rgba(255,255,255,0.90);
+    border: 1px solid #E3EDF9;
+    border-radius: 17px;
+    padding: 17px;
+    box-shadow: 0 5px 18px rgba(41,91,145,0.06);
 }
 
 div[data-testid="stMetricValue"] {
-    color: #287FCB;
-    font-weight: 850;
+    color: #287AC5;
+    font-weight: 800;
 }
 
-/* ABOUT PANEL */
+/* ===== INFO PANEL ===== */
+
 .info-panel {
-    position: relative;
-    overflow: hidden;
-    padding: 23px;
-    border-radius: 19px;
     background: linear-gradient(
         115deg,
-        #FFFFFF 0%,
-        #EDF6FF 100%
+        rgba(255,255,255,0.96),
+        rgba(231,244,255,0.96)
     );
     border: 1px solid white;
-    box-shadow: 0 7px 23px rgba(42,91,145,0.08);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 8px 24px rgba(41,91,145,0.08);
 }
 
 .info-title {
-    color: #194574;
-    font-size: 16px;
-    font-weight: 850;
-    margin-bottom: 9px;
+    color: #17416F;
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 12px;
 }
 
 .info-description {
     color: #7189A5;
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.8;
 }
 
-/* PLOTLY */
-div[data-testid="stPlotlyChart"] {
+/* ===== GENERAL ===== */
+
+div[data-testid="stAlert"] {
     border-radius: 14px;
-}
-
-/* DIVIDER */
-hr {
-    border-color: #DFEAF7;
-}
-
-/* BUTTONS */
-.stButton > button {
-    border-radius: 12px;
-    border: 1px solid #B7D8F7;
-    background: linear-gradient(120deg, #FFFFFF, #EAF5FF);
-    color: #246EAE;
-    font-weight: 700;
-}
-
-.stButton > button:hover {
-    border-color: #388FE0;
-    color: #145C9C;
-}
-
-/* RESPONSIVE */
-@media (max-width: 768px) {
-    .block-container {
-        padding: 1rem;
-    }
-
-    .hero {
-        padding: 25px;
-    }
-
-    .hero h1 {
-        font-size: 32px !important;
-    }
 }
 
 footer {
@@ -357,37 +278,23 @@ footer {
 """, unsafe_allow_html=True)
 
 
-# ==================================================
+# ==========================================
 # LOAD DATASET
-# ==================================================
+# ==========================================
 
 @st.cache_data
 def load_data():
-
-    possible_paths = [
+    return pd.read_csv(
         "Sample - Superstore.csv",
-        os.path.join("data", "Sample - Superstore.csv")
-    ]
-
-    for path in possible_paths:
-        if os.path.exists(path):
-            return pd.read_csv(path, encoding="latin1")
-
-    raise FileNotFoundError(
-        "Sample - Superstore.csv tidak ditemukan."
+        encoding="latin1"
     )
 
 
 try:
-
     df = load_data()
 
-    # Validate columns
     required_columns = [
-        "Sales",
-        "Profit",
-        "Quantity",
-        "Order ID"
+        "Sales", "Profit", "Quantity", "Order ID"
     ]
 
     missing_columns = [
@@ -399,81 +306,80 @@ try:
         st.error(f"Kolom tidak ditemukan: {missing_columns}")
         st.stop()
 
-    # Clean numeric data
+    # Clean numerical columns
     for col in ["Sales", "Profit", "Quantity"]:
         df[col] = pd.to_numeric(df[col], errors="coerce")
 
-    df = df.dropna(subset=["Sales", "Profit", "Quantity"])
-
-    # KPI
+    # KPI calculations
     total_sales = df["Sales"].sum()
     total_profit = df["Profit"].sum()
     total_orders = df["Order ID"].nunique()
     total_quantity = df["Quantity"].sum()
 
 
-    # ==================================================
-    # HERO BANNER
-    # ==================================================
+    # ==========================================
+    # HERO
+    # ==========================================
 
     st.markdown("""
     <div class="hero">
         <div class="hero-label">
             ✦ BUSINESS INTELLIGENCE PLATFORM
         </div>
-
-        <h1>Sales<span>Insight</span></h1>
-
+        <h1>SalesInsight</h1>
         <p>
-            <b>Superstore Sales Analytics Dashboard</b><br>
-            Explore sales performance, discover valuable insights,
-            and transform business data into better decisions.
+            Superstore Sales Analytics Dashboard
+            <br>
+            Explore performance, discover trends,
+            and transform data into business insights.
         </p>
-
         <div class="hero-tag">
-            ✧ EXPLORE DASHBOARD &nbsp; →
+            ✧ DATA-DRIVEN BUSINESS INTELLIGENCE
         </div>
     </div>
     """, unsafe_allow_html=True)
 
 
-    # ==================================================
-    # KPI SECTION
-    # ==================================================
+    # ==========================================
+    # KPI CARDS
+    # ==========================================
 
-    st.markdown("""
-    <div class="section-heading">
-        ✦ Business Performance
-    </div>
-    <div class="section-subtitle">
-        A quick overview of your business performance.
-    </div>
-    """, unsafe_allow_html=True)
+    st.markdown(
+        '<div class="section-heading">✦ Business Performance</div>',
+        unsafe_allow_html=True
+    )
 
-    kpis = [
+    st.markdown(
+        '<div class="section-subtitle">'
+        'An overview of your Superstore business performance.'
+        '</div>',
+        unsafe_allow_html=True
+    )
+
+    cards = [
         {
-            "class": "kpi-sales",
-            "icon": "🛒",
+            "class": "sales",
+            "icon": "💎",
             "label": "TOTAL SALES",
             "value": f"${total_sales:,.2f}",
             "note": "Overall sales revenue"
         },
         {
-            "class": "kpi-profit",
-            "icon": "📈",
+            "class": "profit",
+            "icon": "✨",
             "label": "TOTAL PROFIT",
             "value": f"${total_profit:,.2f}",
             "note": "Overall business profit"
         },
         {
-            "class": "kpi-orders",
-            "icon": "◈",
+            "class": "orders",
+            "icon": "🛍️",
             "label": "TOTAL ORDERS",
             "value": f"{total_orders:,}",
             "note": "Unique transactions"
         },
         {
-            "class": "kpi-quantity",
+            "class": "quantity",
             "icon": "📦",
             "label": "TOTAL QUANTITY",
             "value": f"{total_quantity:,.0f}",
@@ -483,152 +389,108 @@ try:
 
     cols = st.columns(4)
 
-    for col, item in zip(cols, kpis):
-
+    for col, card in zip(cols, cards):
         with col:
-
             st.markdown(f"""
-            <div class="kpi-card {item['class']}">
-
-                <div class="kpi-icon">
-                    {item['icon']}
-                </div>
-
-                <div class="kpi-label">
-                    {item['label']}
-                </div>
-
-                <div class="kpi-value">
-                    {item['value']}
-                </div>
-
-                <div class="kpi-note">
-                    {item['note']}
-                </div>
-
+            <div class="kpi-card {card['class']}">
+                <div class="kpi-icon">{card['icon']}</div>
+                <div class="kpi-label">{card['label']}</div>
+                <div class="kpi-value">{card['value']}</div>
+                <div class="kpi-note">{card['note']}</div>
             </div>
             """, unsafe_allow_html=True)
 
 
-    # ==================================================
-    # SALES ANALYTICS
-    # ==================================================
+    # ==========================================
+    # CHART SECTION
+    # ==========================================
 
-    st.markdown("""
-    <div class="section-heading">
-        ✦ Sales Analytics
-    </div>
-    <div class="section-subtitle">
-        Understand your sales trends and category contribution.
-    </div>
-    """, unsafe_allow_html=True)
+    st.markdown(
+        '<div class="section-heading">✦ Sales Analytics</div>',
+        unsafe_allow_html=True
+    )
 
-    chart_left, chart_right = st.columns([1.65, 1])
+    chart1, chart2 = st.columns([1.65, 1])
 
-
-    # ==================================================
+    # ------------------------------------------
     # MONTHLY SALES TREND
-    # ==================================================
+    # ------------------------------------------
 
-    with chart_left:
+    with chart1:
 
-        st.markdown("""
-        <div class="chart-panel">
-            <div class="chart-title">
-                📊 Sales Trend Over Time
-            </div>
-            <div class="chart-subtitle">
-                Monthly revenue performance
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
+        st.markdown("#### 📈 Sales Trend Over Time")
 
         if "Order Date" in df.columns:
 
-            date_df = df.copy()
+            chart_df = df.copy()
 
-            date_df["Order Date"] = pd.to_datetime(
-                date_df["Order Date"],
+            chart_df["Order Date"] = pd.to_datetime(
+                chart_df["Order Date"],
                 errors="coerce"
             )
 
-            date_df = date_df.dropna(
-                subset=["Order Date"]
+            chart_df = chart_df.dropna(
+                subset=["Order Date", "Sales"]
             )
 
-            if not date_df.empty:
+            if not chart_df.empty:
 
-                date_df["Month"] = (
-                    date_df["Order Date"]
+                chart_df["Month"] = (
+                    chart_df["Order Date"]
                     .dt.to_period("M")
-                    .dt.to_timestamp()
                 )
 
-                monthly_sales = (
-                    date_df.groupby("Month", as_index=False)["Sales"]
+                monthly = (
+                    chart_df.groupby("Month")["Sales"]
                     .sum()
-                    .sort_values("Month")
+                    .reset_index()
+                )
+
+                monthly["Month"] = (
+                    monthly["Month"].dt.to_timestamp()
                 )
 
                 fig = px.area(
-                    monthly_sales,
+                    monthly,
                     x="Month",
-                    y="Sales"
+                    y="Sales",
+                    color_discrete_sequence=["#318CE7"]
                 )
 
                 fig.update_traces(
-                    line=dict(
-                        color="#287ED0",
-                        width=3
-                    ),
-                    fillcolor="rgba(64,151,231,0.19)",
-                    mode="lines+markers",
-                    marker=dict(
-                        size=6,
-                        color="#FFFFFF",
-                        line=dict(
-                            color="#287ED0",
-                            width=2
-                        )
-                    ),
-                    hovertemplate=(
-                        "<b>%{x|%b %Y}</b><br>"
-                        "Sales: $%{y:,.2f}"
-                        "<extra></extra>"
-                    )
+                    line=dict(width=3, color="#2479D1"),
+                    fillcolor="rgba(49,140,231,0.16)",
+                    hovertemplate=
+                    "<b>%{x|%B %Y}</b><br>"
+                    "Sales: $%{y:,.2f}<extra></extra>"
                 )
 
                 fig.update_layout(
-                    height=315,
-                    margin=dict(l=10, r=15, t=15, b=10),
+                    height=350,
+                    margin=dict(l=15, r=15, t=20, b=15),
                     paper_bgcolor="rgba(255,255,255,0)",
                     plot_bgcolor="rgba(255,255,255,0)",
                     font=dict(
                         family="Arial",
-                        color="#6D86A3",
-                        size=10
+                        color="#59718E"
                     ),
-                    showlegend=False,
                     xaxis_title=None,
                     yaxis_title="Sales ($)",
+                    showlegend=False,
                     hoverlabel=dict(
-                        bgcolor="#173D69",
+                        bgcolor="#173B67",
                         font_color="white"
                     )
                 )
 
                 fig.update_xaxes(
                     showgrid=False,
-                    linecolor="#DDEAF7",
-                    tickformat="%b"
+                    linecolor="#DCE9F6"
                 )
 
                 fig.update_yaxes(
-                    showgrid=True,
-                    gridcolor="#E9F1FA",
-                    zeroline=False,
-                    tickprefix="$",
-                    tickformat="~s"
+                    gridcolor="#EAF1F9",
+                    zeroline=False
                 )
 
                 st.plotly_chart(
@@ -637,48 +499,40 @@ try:
                 )
 
             else:
-                st.info("Data tanggal tidak tersedia.")
+                st.info("Data tanggal tidak dapat dibaca.")
 
         else:
             st.info("Kolom Order Date tidak ditemukan.")
 
 
-    # ==================================================
-    # CATEGORY DONUT CHART
-    # ==================================================
+    # ------------------------------------------
+    # SALES BY CATEGORY
+    # ------------------------------------------
 
-    with chart_right:
+    with chart2:
 
-        st.markdown("""
-        <div class="chart-panel">
-            <div class="chart-title">
-                ◉ Sales by Category
-            </div>
-            <div class="chart-subtitle">
-                Revenue contribution by product category
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
+        st.markdown("#### 🍩 Sales by Category")
 
         if "Category" in df.columns:
 
-            category_sales = (
-                df.groupby("Category", as_index=False)["Sales"]
+            category = (
+                df.groupby("Category")["Sales"]
                 .sum()
+                .reset_index()
                 .sort_values("Sales", ascending=False)
             )
 
             fig2 = px.pie(
-                category_sales,
+                category,
                 names="Category",
                 values="Sales",
-                hole=0.66,
-                color="Category",
-                color_discrete_map={
-                    "Technology": "#368EE0",
-                    "Furniture": "#9B85E9",
-                    "Office Supplies": "#F1B75E"
-                }
+                hole=0.64,
+                color_discrete_sequence=[
+                    "#3289E8",
+                    "#9B7BE8",
+                    "#36BDB5",
+                    "#F0AD63"
+                ]
             )
 
             fig2.update_traces(
@@ -690,32 +544,26 @@ try:
                         width=4
                     )
                 ),
-                hovertemplate=(
-                    "<b>%{label}</b><br>"
-                    "Sales: $%{value:,.2f}<br>"
-                    "Contribution: %{percent}"
-                    "<extra></extra>"
-                )
+                hovertemplate=
+                "<b>%{label}</b><br>"
+                "Sales: $%{value:,.2f}<br>"
+                "Share: %{percent}<extra></extra>"
             )
 
             fig2.update_layout(
-                height=315,
-                margin=dict(l=5, r=5, t=10, b=20),
+                height=350,
+                margin=dict(l=10, r=10, t=20, b=15),
                 paper_bgcolor="rgba(255,255,255,0)",
                 plot_bgcolor="rgba(255,255,255,0)",
-                font=dict(
-                    family="Arial",
-                    color="#6D86A3",
-                    size=10
-                ),
+                font=dict(color="#59718E"),
                 legend=dict(
                     orientation="h",
                     yanchor="bottom",
-                    y=-0.13,
+                    y=-0.12,
                     xanchor="center",
-                    x=0.5,
-                    font=dict(size=10)
-                )
+                    x=0.5
+                ),
+                showlegend=True
             )
 
             st.plotly_chart(
@@ -727,18 +575,14 @@ try:
             st.info("Kolom Category tidak ditemukan.")
 
 
-    # ==================================================
+    # ==========================================
     # DATASET INFORMATION
-    # ==================================================
+    # ==========================================
 
-    st.markdown("""
-    <div class="section-heading">
-        ✦ Dataset Information
-    </div>
-    <div class="section-subtitle">
-        An overview of the dataset used in SalesInsight.
-    </div>
-    """, unsafe_allow_html=True)
+    st.markdown(
+        '<div class="section-heading">✦ Dataset Overview</div>',
+        unsafe_allow_html=True
+    )
 
     info1, info2, info3 = st.columns(3)
 
@@ -757,43 +601,45 @@ try:
     with info3:
 
         if "Product Name" in df.columns:
-            product_count = df["Product Name"].nunique()
+            unique_products = df["Product Name"].nunique()
         else:
-            product_count = 0
+            unique_products = 0
 
         st.metric(
             "📦 Unique Products",
-            f"{product_count:,}"
+            f"{unique_products:,}"
         )
 
 
-    # ==================================================
+    # ==========================================
     # ABOUT SALESINSIGHT
-    # ==================================================
+    # ==========================================
 
     st.markdown("""
     <div class="info-panel">
-
         <div class="info-title">
             ✨ About SalesInsight
         </div>
-
         <div class="info-description">
             SalesInsight is a Business Intelligence application
-            developed to explore and analyze Superstore sales data.
-            It provides key performance indicators, interactive
-            visualizations, and sales performance insights to
-            support data-driven business decisions.
+            developed to analyze Superstore sales performance.
+            Through interactive data visualization and key
+            performance indicators, this platform helps users
+            explore sales trends, product categories, and
+            business performance to support data-driven decisions.
         </div>
-
     </div>
     """, unsafe_allow_html=True)
 
 
-except FileNotFoundError as e:
+except FileNotFoundError:
 
-    st.error(str(e))
+    st.error(
+        "Dataset Sample - Superstore.csv tidak ditemukan. "
+        "Pastikan file CSV berada di folder proyek yang sama."
+    )
 
 except Exception as e:
 
     st.error(f"Terjadi kesalahan: {e}")
+
