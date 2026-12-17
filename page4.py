@@ -12,7 +12,8 @@ Page 4: Profile
 import streamlit as st
 import pandas as pd
 import textwrap
-
+import base64
+import os
 # ==========================================
 # SALESINSIGHT - PAGE 4
 # ABOUT & TEAM PROFILE
@@ -491,25 +492,55 @@ The four members collaborating on the SalesInsight project.
 </div>
 """)
 
+def get_image_base64(path):
+    if path and os.path.exists(path):
+        with open(path, "rb") as f:
+            data = f.read()
+        ext = os.path.splitext(path)[1].lower().replace(".", "")
+        if ext == "jpg":
+            ext = "jpeg"
+        b64 = base64.b64encode(data).decode()
+        return f"data:image/{ext};base64,{b64}"
+    return None
+
 members = [
-    {"initial": "J", "name": "Jelita", "role": "Team Leader"},
-    {"initial": "I", "name": "Intan", "role": "Team Member"},
-    {"initial": "L", "name": "Lauren", "role": "Team Member"},
-    {"initial": "D", "name": "Dewi", "role": "Team Member"}
+    {"initial": "J", "name": "Jelita", "role": "Team Member", "photo": "images/image - jelita.jpeg"},
+    {"initial": "I", "name": "Intan", "role": "Team Member", "photo": "images/image - intan.jpeg"},
+    {"initial": "L", "name": "Lauren", "role": "Team Member", "photo": "images/image - lauren.jpeg"},
+    {"initial": "D", "name": "Dewi", "role": "Team Member", "photo": "images/image - dewi.jpeg"},
 ]
 
 member_cols = st.columns(4)
 
 for col, member in zip(member_cols, members):
     with col:
+        img_src = get_image_base64(member["photo"])
+        if img_src:
+            avatar_html = f'<img src="{img_src}" alt="{member["name"]}">'
+        else:
+            avatar_html = member["initial"]
+
         render_html(f"""
         <div class="member-card">
-        <div class="member-avatar">{member['initial']}</div>
+      
+        
+   <div class="member-avatar">{avatar_html}</div>
         <div class="member-name">{member['name']}</div>
         <div class="member-role">{member['role']}</div>
         </div>
         """)
-
+render_html("""
+<style>
+.member-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 50%;
+    display: block;
+}
+</style>
+""")
 
 # ==========================================
 # PROJECT STATEMENT
