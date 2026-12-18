@@ -18,55 +18,6 @@ st.set_page_config (
     initial_sidebar_state="expanded"
 )
 
-# ==========================================
-# FLOATING ROTATING DIAMOND ICON
-# ==========================================
-
-st.markdown("""
-<style>
-
-/* Rotating diamond */
-.diamond-logo {
-    position: fixed;
-    top: 155px;
-    left: 35px;
-    z-index: 999999;
-
-    font-size: 48px;
-
-    animation: diamondRotate 8s linear infinite,
-               diamondGlow 3s ease-in-out infinite alternate;
-
-    filter: drop-shadow(0 0 8px #55CFFF);
-    pointer-events: none;
-}
-
-/* Rotation */
-@keyframes diamondRotate {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-/* Shining effect */
-@keyframes diamondGlow {
-    from {
-        filter: drop-shadow(0 0 5px #8EDFFF);
-    }
-    to {
-        filter: drop-shadow(0 0 20px #168BCE)
-                drop-shadow(0 0 30px #B8E9FF);
-    }
-}
-
-</style>
-
-<div class="diamond-logo">💎</div>
-""", unsafe_allow_html=True)
-
 st.title("💎 SalesInsight")
 st.subheader("Business Intelligence Dashboard")
 
@@ -100,4 +51,63 @@ pg = st.navigation (
     expanded = True
 )
 
+# ==========================================
+# SINGLE LUXURY FLOATING DIAMOND
+# ==========================================
+
+st.sidebar.markdown("""
+<style>
+
+.diamond-area {
+    width: 100%;
+    height: 330px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 25px;
+    pointer-events: none;
+}
+
+.diamond-single {
+    font-size: 180px;
+    line-height: 1;
+
+    animation:
+        diamondFloat 3.5s ease-in-out infinite,
+        diamondGlow 2.5s ease-in-out infinite alternate;
+
+    filter:
+        drop-shadow(0 0 15px #65DFFF)
+        drop-shadow(0 0 35px #168BCE)
+        drop-shadow(0 0 55px #A8EAFF);
+}
+
+@keyframes diamondFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-25px) rotate(12deg);
+    }
+}
+
+@keyframes diamondGlow {
+    from {
+        filter: drop-shadow(0 0 12px #65DFFF);
+    }
+    to {
+        filter:
+            drop-shadow(0 0 25px #FFFFFF)
+            drop-shadow(0 0 50px #35BFFF);
+    }
+}
+
+</style>
+
+<div class="diamond-area">
+    <div class="diamond-single">💎</div>
+</div>
+""", unsafe_allow_html=True)
+
 pg.run()
+
