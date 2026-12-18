@@ -226,7 +226,8 @@ def load_data():
         "Sub-Category",
         "Segment",
         "Region",
-        "Order Date"
+        "Order Date",
+        "Product Name"
     ]
 
     missing_columns = [
@@ -660,6 +661,89 @@ else:
         "tidak mencukupi."
     )
 
+
+# ---------------------------------------------------------
+# 7B. PRODUCTS WITH THE HIGHEST AVERAGE DISCOUNT
+# ---------------------------------------------------------
+
+st.markdown('<div class="section-divider"></div>',
+            unsafe_allow_html=True)
+
+st.subheader("✦ Products with the Highest Average Discount")
+
+st.caption(
+    "Identify the products receiving the highest average "
+    "discount based on the selected filters."
+)
+
+product_discount = (
+    filtered_df.groupby("Product Name")
+    .agg(
+        Average_Discount=("Discount", "mean"),
+        Total_Transactions=("Discount", "count"),
+        Total_Sales=("Sales", "sum")
+    )
+    .reset_index()
+    .sort_values("Average_Discount", ascending=False)
+    .head(10)
+)
+
+if not product_discount.empty:
+
+    fig_product_discount = px.bar(
+        product_discount.sort_values(
+            "Average_Discount", ascending=True
+        ),
+        x="Average_Discount",
+        y="Product Name",
+        orientation="h",
+        color="Average_Discount",
+        color_continuous_scale=[
+            "#D7ECF8",
+            "#65B8DB",
+            "#17628F"
+        ],
+        hover_data={
+            "Average_Discount": ":.2%",
+            "Total_Transactions": True,
+            "Total_Sales": ":,.2f"
+        },
+        labels={
+            "Average_Discount": "Average Discount",
+            "Product Name": "Product Name",
+            "Total_Transactions": "Transactions",
+            "Total_Sales": "Total Sales ($)"
+        }
+    )
+
+    fig_product_discount.update_layout(
+        template="plotly_white",
+        height=520,
+        coloraxis_showscale=False,
+        plot_bgcolor="rgba(255,255,255,0)",
+        paper_bgcolor="rgba(255,255,255,0)",
+        margin=dict(l=10, r=20, t=25, b=20),
+        xaxis_tickformat=".0%"
+    )
+
+    st.plotly_chart(
+        fig_product_discount,
+        use_container_width=True
+    )
+
+    highest_discount_product = product_discount.iloc[0]
+
+    st.info(
+        f"✦ Product with the highest average discount: "
+        f"**{highest_discount_product['Product Name']}** "
+        f"({highest_discount_product['Average_Discount']:.2%})."
+    )
+
+else:
+    st.warning(
+        "No product discount data is available "
+        "for the selected filters."
+    )
 
 # ---------------------------------------------------------
 # 8. CUSTOMER SEGMENT ANALYSIS
