@@ -18,6 +18,55 @@ st.set_page_config (
     initial_sidebar_state="expanded"
 )
 
+# ==========================================
+# FLOATING ROTATING DIAMOND ICON
+# ==========================================
+
+st.markdown("""
+<style>
+
+/* Rotating diamond */
+.diamond-logo {
+    position: fixed;
+    top: 155px;
+    left: 35px;
+    z-index: 999999;
+
+    font-size: 48px;
+
+    animation: diamondRotate 8s linear infinite,
+               diamondGlow 3s ease-in-out infinite alternate;
+
+    filter: drop-shadow(0 0 8px #55CFFF);
+    pointer-events: none;
+}
+
+/* Rotation */
+@keyframes diamondRotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Shining effect */
+@keyframes diamondGlow {
+    from {
+        filter: drop-shadow(0 0 5px #8EDFFF);
+    }
+    to {
+        filter: drop-shadow(0 0 20px #168BCE)
+                drop-shadow(0 0 30px #B8E9FF);
+    }
+}
+
+</style>
+
+<div class="diamond-logo">💎</div>
+""", unsafe_allow_html=True)
+
 st.title("💎 SalesInsight")
 st.subheader("Business Intelligence Dashboard")
 
