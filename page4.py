@@ -424,8 +424,7 @@ try:
     d3.metric("📦 Product Categories", f"{categories:,}")
     d4.metric("🌍 Sales Regions", f"{regions:,}")
 
-   
- render_html("""
+    render_html("""
     <div class="dataset-panel">
     <div class="dataset-title">📁 Sample Superstore Dataset</div>
     <div class="dataset-text">
@@ -437,10 +436,12 @@ try:
     This dataset is used as the main data source
     for the SalesInsight application.
     <br><br>
-    <strong>Data Source:</strong> Sample Superstore Dataset — Kaggle (<code>Sample - Superstore.csv</code>), <a href="https://www.kaggle.com/datasets/vivek468/superstore-dataset-final" target="_blank" rel="noopener noreferrer">Kaggle Superstore Dataset Final</a>
+    <strong>Data Source:</strong> <a href="https://ejournal.up45.ac.id/index.php/Jurnal_ENGINE" target="_blank" rel="noopener noreferrer">Jurnal ENGINE — E-Journal UP45 (Buka Data &amp; Referensi)</a>
     </div>
     </div>
     """)
+
+    st.link_button("Buka Data Jurnal ENGINE", "https://ejournal.up45.ac.id/index.php/Jurnal_ENGINE")
 
 except FileNotFoundError:
     st.warning(
@@ -525,9 +526,7 @@ for col, member in zip(member_cols, members):
 
         render_html(f"""
         <div class="member-card">
-      
-        
-   <div class="member-avatar">{avatar_html}</div>
+        <div class="member-avatar">{avatar_html}</div>
         <div class="member-name">{member['name']}</div>
         <div class="member-role">{member['role']}</div>
         </div>
